@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Plata — Sistema Bancario</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LANDING PAGE
+     ============================================================ -->
+<div id="screen-landing" class="screen active">
+  <nav class="landing-nav">
+    <div class="landing-nav-logo">🏦 Mi <span>Plata</span></div>
+    <div class="landing-nav-actions">
+      <button class="btn btn-secondary" onclick="showScreen('login')">Iniciar sesión</button>
+      <button class="btn btn-primary"   onclick="showScreen('register')">Crear cuenta</button>
+    </div>
+  </nav>
+
+  <div class="landing-hero">
+    <div class="landing-hero-left">
+      <div class="landing-badge">✦ Sistema Bancario CESDE 2025</div>
+      <h1 class="landing-title">Tu banco digital<br><span>siempre disponible</span></h1>
+      <p class="landing-subtitle">
+        Gestiona tus cuentas de ahorros, corriente y tarjeta de crédito desde un solo lugar.
+        Transfiere, consigna y controla tus finanzas con total seguridad.
+      </p>
+      <div class="landing-btns">
+        <button class="btn btn-primary btn-lg" onclick="showScreen('register')">Abrir mi cuenta gratis</button>
+        <button class="btn btn-secondary btn-lg" onclick="showScreen('login')">Iniciar sesión</button>
+      </div>
+    </div>
+    <div class="landing-hero-right">
+      <div class="landing-stat-card">
+        <div class="label">Cuenta de Ahorros</div>
+        <div class="value">1.5% mensual</div>
+        <div class="sub">↑ Rendimiento garantizado</div>
+      </div>
+      <div class="landing-stat-card">
+        <div class="label">Cuenta Corriente</div>
+        <div class="value">20% sobregiro</div>
+        <div class="sub">✦ Flexibilidad total</div>
+      </div>
+      <div class="landing-stat-card">
+        <div class="label">Tarjeta de Crédito</div>
+        <div class="value">Hasta 36 cuotas</div>
+        <div class="sub">💳 Compra ahora, paga después</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="landing-footer">
+    <span>© 2025 Mi Plata Financial Bank — CESDE Desarrollo de Software</span>
+    <div class="landing-footer-links">
+      <a>Términos</a><a>Privacidad</a><a>Soporte</a><a>Contacto</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     LOGIN
+     ============================================================ -->
+<div id="screen-login" class="screen">
+  <div class="auth-left">
+    <div class="auth-left-logo">🏦 Mi <span>Plata</span></div>
+    <h2>Bienvenido de vuelta</h2>
+    <p>Accede a tus cuentas, realiza transacciones y gestiona tus finanzas de forma segura.</p>
+    <div class="auth-feature-list">
+      <div class="auth-feature"><div class="auth-feature-icon">💰</div>3 cuentas en un solo lugar</div>
+      <div class="auth-feature"><div class="auth-feature-icon">🔒</div>Seguridad con bloqueo automático</div>
+      <div class="auth-feature"><div class="auth-feature-icon">↔️</div>Transferencias instantáneas</div>
+      <div class="auth-feature"><div class="auth-feature-icon">💳</div>Compras a cuotas sin complicaciones</div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-form-container">
+      <div class="auth-form-title">Iniciar sesión</div>
+      <div class="auth-form-sub">Ingresa tus credenciales para continuar</div>
+
+      <div id="login-blocked" class="blocked-banner" style="display:none">
+        <span class="icon">🔒</span>
+        <strong>Cuenta bloqueada por 24 horas</strong>
+        <p>Comunícate con tu banco para desbloquear tu cuenta.</p>
+      </div>
+      <div id="login-attempt-counter" class="attempt-counter hidden"></div>
+      <div id="login-alert" class="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label">Usuario</label>
+        <input class="form-input" type="text" id="login-user" placeholder="tu_usuario" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contraseña</label>
+        <input class="form-input" type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-top:0.5rem;" onclick="UIAuth.doLogin()">Iniciar sesión →</button>
+      <div class="auth-link">¿Olvidaste tu contraseña? <a onclick="showScreen('recover')">Recupérala aquí</a></div>
+      <div class="divider"></div>
+      <div class="auth-link">¿No tienes cuenta? <a onclick="showScreen('register')">Regístrate gratis</a></div>
+      <div class="auth-link" style="margin-top:0.5rem;"><a onclick="showScreen('landing')">← Volver al inicio</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     REGISTER
+     ============================================================ -->
+<div id="screen-register" class="screen">
+  <div class="auth-left">
+    <div class="auth-left-logo">🏦 Mi <span>Plata</span></div>
+    <h2>Crea tu cuenta hoy</h2>
+    <p>Regístrate y obtén automáticamente tus 3 productos bancarios: Cuenta de Ahorros, Corriente y Tarjeta de Crédito.</p>
+    <div class="auth-feature-list">
+      <div class="auth-feature"><div class="auth-feature-icon">💰</div>Cuenta Ahorros — Interés 1.5% mensual</div>
+      <div class="auth-feature"><div class="auth-feature-icon">🏦</div>Cuenta Corriente — Sobregiro 20%</div>
+      <div class="auth-feature"><div class="auth-feature-icon">💳</div>Tarjeta Crédito — Cuotas desde 0%</div>
+      <div class="auth-feature"><div class="auth-feature-icon">↔️</div>Transferencias entre cuentas gratis</div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-form-container" style="max-width:520px;">
+      <div class="auth-form-title">Crear cuenta nueva</div>
+      <div class="auth-form-sub">Completa tus datos para registrarte en el sistema</div>
+      <div id="reg-alert" class="alert"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Identificación *</label>
+          <input class="form-input" type="text" id="reg-id" placeholder="Cédula o pasaporte">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Celular *</label>
+          <input class="form-input" type="tel" id="reg-phone" placeholder="3XX XXX XXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nombre completo *</label>
+        <input class="form-input" type="text" id="reg-name" placeholder="Tu nombre completo">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Correo electrónico</label>
+        <input class="form-input" type="email" id="reg-email" placeholder="correo@ejemplo.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nombre de usuario * (único)</label>
+        <input class="form-input" type="text" id="reg-user" placeholder="elige_un_usuario">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Contraseña * (mín. 4 caracteres)</label>
+          <input class="form-input" type="password" id="reg-pass" placeholder="••••••••" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirmar contraseña *</label>
+          <input class="form-input" type="password" id="reg-pass2" placeholder="••••••••" autocomplete="new-password">
+        </div>
+      </div>
+
+      <div class="form-section-title" style="margin-top:0.5rem;">💰 Saldos iniciales de tus 3 cuentas</div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label class="form-label">💰 Ahorros</label>
+          <input class="form-input" type="number" id="reg-saldo-ahorros" placeholder="$0" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">🏦 Corriente</label>
+          <input class="form-input" type="number" id="reg-saldo-corriente" placeholder="$0" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">💳 Cupo Crédito</label>
+          <input class="form-input" type="number" id="reg-cupo-credito" placeholder="$0" min="0">
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" style="margin-top:0.75rem;" onclick="UIAuth.doRegister()">Crear mi cuenta →</button>
+      <div class="auth-link">¿Ya tienes cuenta? <a onclick="showScreen('login')">Inicia sesión</a></div>
+      <div class="auth-link" style="margin-top:0.25rem;"><a onclick="showScreen('landing')">← Volver al inicio</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     RECOVER
+     ============================================================ -->
+<div id="screen-recover" class="screen">
+  <div class="auth-left">
+    <div class="auth-left-logo">🏦 Mi <span>Plata</span></div>
+    <h2>Recupera tu acceso</h2>
+    <p>Ingresa tu correo registrado y te enviaremos un código de verificación para restablecer tu contraseña.</p>
+  </div>
+  <div class="auth-right">
+    <div class="auth-form-container">
+      <div class="auth-form-title">Recuperar contraseña</div>
+      <div class="auth-form-sub">Sigue los pasos para restablecer tu acceso</div>
+      <div id="recover-alert" class="alert"></div>
+      <div class="form-group">
+        <label class="form-label">Correo electrónico registrado</label>
+        <input class="form-input" type="email" id="recover-email" placeholder="tu@correo.com">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="UIAuth.sendRecoveryCode()">Enviar código de verificación</button>
+      <div id="recover-code-group" style="display:none;margin-top:1.25rem;">
+        <div class="form-group">
+          <label class="form-label">Código de verificación</label>
+          <input class="form-input" type="text" id="recover-code" placeholder="Ingresa el código de 6 dígitos">
+        </div>
+        <div id="recover-verify-btn">
+          <button class="btn btn-outline btn-full" onclick="UIAuth.verifyRecoveryCode()">Verificar código</button>
+        </div>
+      </div>
+      <div id="recover-new-pass-group" style="display:none;margin-top:1rem;">
+        <div class="form-group">
+          <label class="form-label">Nueva contraseña</label>
+          <input class="form-input" type="password" id="recover-newpass" placeholder="Nueva contraseña">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirmar nueva contraseña</label>
+          <input class="form-input" type="password" id="recover-newpass2" placeholder="Confirmar contraseña">
+        </div>
+        <button class="btn btn-primary btn-full" onclick="UIAuth.confirmRecover()">Cambiar contraseña</button>
+      </div>
+      <div class="auth-link" style="margin-top:1rem;"><a onclick="showScreen('login')">← Volver al login</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DASHBOARD — SIDEBAR + MAIN
+     ============================================================ -->
+<div id="screen-dashboard" class="screen">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🏦</span> Mi <span>Plata</span></div>
+
+    <!-- Usuario -->
+    <div class="sidebar-user" onclick="AppController.openModal('profile')">
+      <div class="sidebar-avatar" id="sidebar-user-init">U</div>
+      <div>
+        <div class="sidebar-user-name" id="sidebar-user-name">Usuario</div>
+        <div class="sidebar-user-role">Cliente bancario</div>
+      </div>
+    </div>
+
+    <!-- Mis 3 cuentas -->
+    <div class="sidebar-section-title">Mis cuentas</div>
+    <div id="sidebar-cuentas"></div>
+
+    <!-- Navegación -->
+    <div class="sidebar-section-title" style="margin-top:0.5rem;">Operaciones</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-item active" data-nav="dashboard" onclick="UIDashboard.updateSidebarActiveNav('dashboard');AppController.openModal('consignar')">
+        <span class="nav-icon">💰</span> Consignar
+      </div>
+      <div class="sidebar-nav-item" data-nav="retirar" onclick="UIDashboard.updateSidebarActiveNav('retirar');AppController.openModal('retirar')">
+        <span class="nav-icon">🏧</span> Retirar
+      </div>
+      <div class="sidebar-nav-item" data-nav="transferir" onclick="UIDashboard.updateSidebarActiveNav('transferir');AppController.openModal('transferir')">
+        <span class="nav-icon">↔️</span> Transferir
+      </div>
+      <div class="sidebar-nav-item" data-nav="saldo" onclick="UIDashboard.updateSidebarActiveNav('saldo');AppController.openModal('saldo')">
+        <span class="nav-icon">📊</span> Consultar Saldo
+      </div>
+      <div class="sidebar-nav-item" data-nav="movimientos" onclick="UIDashboard.updateSidebarActiveNav('movimientos');AppController.openModal('movimientos')">
+        <span class="nav-icon">📋</span> Movimientos
+      </div>
+      <div class="sidebar-nav-item" id="btn-credito" data-nav="credito" onclick="UIDashboard.updateSidebarActiveNav('credito');AppController.openModal('credito')" style="display:none;">
+        <span class="nav-icon">💳</span> Tarjeta de Crédito
+      </div>
+    </nav>
+
+    <div class="sidebar-section-title">Sistema</div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-item" onclick="AppController.openModal('profile')">
+        <span class="nav-icon">👤</span> Mi Perfil
+      </div>
+      <div class="sidebar-nav-item" onclick="abrirEditarSaldos(AppController.currentUser.usuario)">
+        <span class="nav-icon">💰</span> Editar mis saldos
+      </div>
+      <div class="sidebar-nav-item" onclick="closeModal();showScreen('admin');UIDashboard.cargarAdmin()">
+        <span class="nav-icon">⚙️</span> Admin / CRUD
+      </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-logout" onclick="AppController.logout()">
+        <span>🚪</span> Cerrar sesión
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="main-topbar">
+      <div class="main-topbar-title" id="topbar-title">Panel de Transacciones</div>
+      <div class="main-topbar-right">
+        <button class="btn btn-ghost btn-sm" onclick="AppController.openModal('movimientos')">📋 Historial</button>
+        <button class="btn btn-ghost btn-sm" onclick="abrirEditarSaldos(AppController.currentUser.usuario)">💰 Editar saldos</button>
+        <button class="btn btn-primary btn-sm" onclick="AppController.openModal('transferir')">↔️ Transferir</button>
+      </div>
+    </div>
+
+    <div class="main-body">
+      <!-- BALANCE HERO -->
+      <div class="balance-hero">
+        <div class="balance-hero-top">
+          <div>
+            <div class="balance-hero-label">Saldo disponible</div>
+            <div class="balance-hero-amount" id="hero-amount">$0</div>
+            <div class="balance-hero-type" id="hero-type">Cuenta de Ahorros</div>
+            <div class="balance-hero-num"  id="hero-num"></div>
+          </div>
+
+        </div>
+        <div class="balance-hero-badges" id="hero-badges"></div>
+      </div>
+
+      <!-- ACCIONES RÁPIDAS -->
+      <div class="actions-section">
+        <div class="section-header">
+          <div class="section-title">Acciones rápidas</div>
+        </div>
+        <div class="actions-grid">
+          <div class="action-card" onclick="AppController.openModal('consignar')">
+            <div class="action-icon-wrap ai-green">💰</div>
+            <div class="action-label">Consignar</div>
+          </div>
+          <div class="action-card" onclick="AppController.openModal('retirar')">
+            <div class="action-icon-wrap ai-red">🏧</div>
+            <div class="action-label">Retirar</div>
+          </div>
+          <div class="action-card" onclick="AppController.openModal('transferir')">
+            <div class="action-icon-wrap ai-teal">↔️</div>
+            <div class="action-label">Transferir</div>
+          </div>
+          <div class="action-card" onclick="AppController.openModal('saldo')">
+            <div class="action-icon-wrap ai-blue">📊</div>
+            <div class="action-label">Ver Saldo</div>
+          </div>
+          <div class="action-card" id="btn-credito-grid" onclick="AppController.openModal('credito')" style="display:none;">
+            <div class="action-icon-wrap ai-yellow">💳</div>
+            <div class="action-label">Tarjeta Crédito</div>
+          </div>
+          <div class="action-card" onclick="AppController.openModal('movimientos')">
+            <div class="action-icon-wrap ai-purple">📋</div>
+            <div class="action-label">Movimientos</div>
+          </div>
+          <div class="action-card" onclick="AppController.openModal('profile')">
+            <div class="action-icon-wrap ai-indigo">👤</div>
+            <div class="action-label">Mi Perfil</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOVIMIENTOS RECIENTES -->
+      <div class="movements-card">
+        <div class="movements-header">
+          <h3>📋 Movimientos recientes</h3>
+          <button class="btn btn-ghost btn-sm" onclick="AppController.openModal('movimientos')">Ver todos →</button>
+        </div>
+        <div class="movements-list" id="recent-movements">
+          <div class="no-movements">No hay movimientos en esta cuenta</div>
+        </div>
+      </div>
+    </div><!-- fin main-body -->
+  </main>
+</div><!-- fin dashboard -->
+
+<!-- ============================================================
+     ADMIN
+     ============================================================ -->
+<div id="screen-admin" class="screen">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🏦</span> Mi <span>Plata</span></div>
+    <div class="sidebar-user" onclick="AppController.openModal('profile')">
+      <div class="sidebar-avatar" id="admin-sidebar-init">A</div>
+      <div>
+        <div class="sidebar-user-name">Administrador</div>
+        <div class="sidebar-user-role">Panel de control</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" style="margin-top:1rem;">
+      <div class="sidebar-nav-item" onclick="showScreen('dashboard');UIDashboard.cargar(AppController.currentUser)">
+        <span class="nav-icon">🏠</span> Volver al Panel
+      </div>
+      <div class="sidebar-nav-item active" onclick="UIDashboard.cargarAdmin()">
+        <span class="nav-icon">👥</span> Gestión Usuarios
+      </div>
+      <div class="sidebar-nav-item" onclick="AppController.openModal('add-user')">
+        <span class="nav-icon">➕</span> Agregar Usuario
+      </div>
+      <div class="sidebar-nav-item" onclick="abrirLocalStorage()">
+        <span class="nav-icon">🗄️</span> Ver LocalStorage
+      </div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-logout" onclick="AppController.logout()">
+        <span>🚪</span> Cerrar sesión
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="main-topbar">
+      <div class="main-topbar-title" id="topbar-title-admin">Administración de Usuarios</div>
+      <div class="main-topbar-right">
+        <button class="btn btn-primary btn-sm" onclick="AppController.openModal('add-user')">+ Agregar usuario</button>
+        <button class="btn btn-ghost btn-sm"   onclick="showScreen('dashboard');UIDashboard.cargar(AppController.currentUser)">← Volver</button>
+      </div>
+    </div>
+    <div class="main-body">
+      <div class="admin-grid" id="admin-user-list"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOnOverlay(event)">
+
+  <!-- CONSULTAR SALDO -->
+  <div class="modal" id="modal-saldo" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">📊</span>
+        <div><div class="modal-title">Consultar Saldo</div><div class="modal-sub">Saldo actual de tu cuenta</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="saldo-display">
+        <div class="label">Saldo disponible</div>
+        <div class="amount" id="saldo-display-amount">$0</div>
+        <div class="type"   id="saldo-display-type">Cuenta</div>
+        <div class="extra"  id="saldo-display-extra"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- CONSIGNAR -->
+  <div class="modal" id="modal-consignar" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">💰</span>
+        <div><div class="modal-title">Consignar Dinero</div><div class="modal-sub">Deposita dinero en tu cuenta</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="consignar-alert" class="alert"></div>
+      <div class="form-group">
+        <label class="form-label">Monto a consignar</label>
+        <input class="form-input" type="number" id="consignar-monto" placeholder="$ 0" min="1">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost"   onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-success" onclick="UIDashboard.doConsignar()">💰 Consignar</button>
+    </div>
+  </div>
+
+  <!-- RETIRAR -->
+  <div class="modal" id="modal-retirar" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">🏧</span>
+        <div><div class="modal-title">Retirar Dinero</div><div class="modal-sub" id="retirar-sub">Saldo: $0</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="retirar-alert" class="alert"></div>
+      <div id="retirar-interes-info"   class="info-box ib-blue"   style="display:none"><span class="ib-icon">💡</span><span><strong>Cuenta de Ahorros:</strong> se aplica interés del 1.5% al monto retirado.</span></div>
+      <div id="retirar-sobregiro-info" class="info-box ib-orange" style="display:none"><span class="ib-icon">⚡</span><span><strong>Cuenta Corriente:</strong> permite sobregiro del 20% sobre tu saldo actual.</span></div>
+      <div id="retirar-credito-info"   class="info-box ib-green"  style="display:none"><span class="ib-icon">💳</span><span><strong>Tarjeta de Crédito:</strong> usa el panel de Tarjeta para gestionar compras.</span></div>
+      <div class="form-group">
+        <label class="form-label">Monto a retirar</label>
+        <input class="form-input" type="number" id="retirar-monto" placeholder="$ 0" min="1">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost"   onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-danger"  onclick="UIDashboard.doRetirar()">🏧 Retirar</button>
+    </div>
+  </div>
+
+  <!-- TRANSFERIR -->
+  <div class="modal" id="modal-transferir" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">↔️</span>
+        <div><div class="modal-title">Transferir Dinero</div><div class="modal-sub">Entre tus cuentas o a otros usuarios</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="transferir-alert" class="alert"></div>
+      <div class="transfer-mode-tabs">
+        <button id="transfer-tab-propio" class="transfer-tab active" onclick="UIDashboard.setTransferMode('propio')">🏦 Entre mis cuentas</button>
+        <button id="transfer-tab-otro"   class="transfer-tab"        onclick="UIDashboard.setTransferMode('otro')">👤 A otro usuario</button>
+      </div>
+      <!-- Input oculto que guarda el modo activo: 'propio' o 'otro' -->
+      <input type="hidden" id="transfer-modo-actual" value="propio">
+      <div id="transfer-grupo-propio">
+        <div class="form-group">
+          <label class="form-label">Destino</label>
+          <select class="form-select" id="transfer-dest-tipo" onchange="onTransferDestinoChange(this.value)">
+            <option value="">-- Selecciona destino --</option>
+          </select>
+        </div>
+        <!-- Info dinámica según destino seleccionado -->
+        <div id="transfer-pago-deuda-info" class="info-box ib-green" style="display:none;">
+          <span class="ib-icon">💳</span>
+          <span>Pagarás la deuda de tu <strong>Tarjeta de Crédito</strong>. El monto se descuenta de tu cuenta actual.</span>
+        </div>
+      </div>
+      <div id="transfer-grupo-otro" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Usuario destinatario</label>
+          <select class="form-select" id="transfer-dest-user"><option value="">-- Seleccionar usuario --</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Monto a transferir</label>
+        <input class="form-input" type="number" id="transfer-monto" placeholder="$ 0" min="1">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost"   onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="UIDashboard.doTransferir()">↔️ Transferir</button>
+    </div>
+  </div>
+
+  <!-- TARJETA DE CRÉDITO -->
+  <div class="modal modal-wide" id="modal-credito" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">💳</span>
+        <div><div class="modal-title">Tarjeta de Crédito</div><div class="modal-sub">Compras a cuotas y avances en efectivo</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Visual tarjeta -->
+      <div class="credit-visual">
+        <div class="top-row">
+          <div class="brand">Mi Plata <span style="font-size:0.7rem;opacity:0.6;">FINANCIAL BANK</span></div>
+          <div class="stat">
+            <div class="lbl">Cupo disponible</div>
+            <div class="val" id="cupo-disponible">$0</div>
+          </div>
+        </div>
+        <div class="bottom-row">
+          <div class="field"><div class="lbl">Cupo total asignado</div><div class="val" id="cupo-total">$0</div></div>
+          <div class="field"><div class="lbl">Deuda actual</div>       <div class="val" id="deuda-actual" style="color:#FCA5A5;">$0</div></div>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="info-box ib-blue" style="margin-bottom:1.25rem;">
+        <span class="ib-icon">ℹ️</span>
+        <span>Puedes <strong>comprar a cuotas</strong> o hacer un <strong>avance en efectivo</strong> del cupo disponible.
+        Para pagar tu deuda, ve a <strong>Transferir → Pagar deuda tarjeta</strong> desde tu cuenta de Ahorros o Corriente.</span>
+      </div>
+
+      <div id="credito-alert" class="alert"></div>
+
+      <!-- Tabs de operación -->
+      <div class="credit-op-tabs" style="display:flex;gap:0.5rem;margin-bottom:1.25rem;">
+        <button id="tab-compra"  class="btn btn-primary  btn-sm" onclick="switchCreditTab('compra')">🛒 Compra a cuotas</button>
+        <button id="tab-avance"  class="btn btn-ghost    btn-sm" onclick="switchCreditTab('avance')">💵 Avance en efectivo</button>
+      </div>
+
+      <!-- COMPRA A CUOTAS -->
+      <div id="credit-panel-compra">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+          <div>
+            <div class="form-section-title">🛒 Nueva compra a cuotas</div>
+            <div class="form-group">
+              <label class="form-label">Valor de la compra</label>
+              <input class="form-input" type="number" id="compra-monto" placeholder="$ 0" min="1" oninput="UIDashboard.calcCuota()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Número de cuotas (1 – 36)</label>
+              <input class="form-input" type="number" id="compra-cuotas" placeholder="1" min="1" max="36" oninput="UIDashboard.calcCuota()">
+            </div>
+            <div id="cuota-result-display" class="cuota-result" style="display:none">
+              <div class="main">Cuota mensual: <strong id="cuota-mensual-val">$0</strong></div>
+              <div class="sub">Tasa: <span id="cuota-tasa">0%</span>/mes &nbsp;|&nbsp; Total a pagar: <span id="cuota-total-val">$0</span></div>
+            </div>
+            <button class="btn btn-primary btn-full" style="margin-top:0.75rem;" onclick="UIDashboard.doCompraCredito()">🛒 Confirmar compra</button>
+          </div>
+          <div>
+            <div class="form-section-title">📋 Tabla de tasas</div>
+            <div class="tasa-table">
+              <div class="tasa-row header"><span>Cuotas</span><span>Tasa mensual</span></div>
+              <div class="tasa-row"><span>≤ 2 cuotas</span>  <span class="badge badge-green">0% — Sin interés</span></div>
+              <div class="tasa-row"><span>3 – 6 cuotas</span><span class="badge badge-yellow">1.9% mensual</span></div>
+              <div class="tasa-row"><span>≥ 7 cuotas</span>  <span class="badge badge-red">2.3% mensual</span></div>
+            </div>
+            <div class="info-box ib-orange" style="margin-top:0.75rem;">
+              <span class="ib-icon">💡</span>
+              <span>Fórmula: <strong>Cuota = (Capital × tasa) / (1 − (1+tasa)^−n)</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVANCE EN EFECTIVO -->
+      <div id="credit-panel-avance" style="display:none;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+          <div>
+            <div class="form-section-title">💵 Avance en efectivo</div>
+            <div class="info-box ib-orange">
+              <span class="ib-icon">⚠️</span>
+              <span>El avance genera <strong>deuda inmediata</strong> en tu tarjeta a una tasa del <strong>2.3% mensual</strong>. El dinero se deposita en tu cuenta seleccionada.</span>
+            </div>
+            <div class="form-group" style="margin-top:0.75rem;">
+              <label class="form-label">Monto del avance</label>
+              <input class="form-input" type="number" id="avance-monto" placeholder="$ 0" min="1" oninput="calcAvanceInfo()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Depositar en cuenta</label>
+              <select class="form-select" id="avance-dest-cuenta">
+                <option value="ahorros">💰 Cuenta de Ahorros</option>
+                <option value="corriente">🏦 Cuenta Corriente</option>
+              </select>
+            </div>
+            <div id="avance-info-display" class="cuota-result" style="display:none;">
+              <div class="main">Deuda generada: <strong id="avance-deuda-val" style="color:#EF4444;">$0</strong></div>
+              <div class="sub">Tasa fija avance: 2.3% mensual</div>
+            </div>
+            <button class="btn btn-danger btn-full" style="margin-top:0.75rem;" onclick="doAvanceEfectivo()">💵 Solicitar avance</button>
+          </div>
+          <div>
+            <div class="form-section-title">📌 ¿Cómo funciona el avance?</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);line-height:1.8;">
+              <p>1. Seleccionas el monto del avance.</p>
+              <p>2. El monto se acredita en tu cuenta de Ahorros o Corriente.</p>
+              <p>3. Se genera una deuda en tu tarjeta de crédito.</p>
+              <p>4. Para pagar la deuda, usa <strong>Transferir → Pagar deuda tarjeta</strong> desde cualquier cuenta.</p>
+              <br>
+              <p style="color:var(--error);font-weight:600;">⚠️ El avance tiene tasa fija del 2.3% mensual desde el primer día.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- MOVIMIENTOS HISTORIAL -->
+  <div class="modal modal-wide" id="modal-movimientos" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">📋</span>
+        <div><div class="modal-title">Historial de Movimientos</div><div class="modal-sub">Todas las transacciones ordenadas por fecha</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" style="padding:0;">
+      <div class="movements-list" id="all-movements-list" style="max-height:60vh;overflow-y:auto;">
+        <div class="no-movements">No hay movimientos</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- PERFIL -->
+  <div class="modal" id="modal-profile" style="display:none;padding:0;overflow:hidden;">
+    <div class="profile-header-bg">
+      <div class="profile-avatar-lg" id="profile-avatar-modal">U</div>
+      <div>
+        <div style="color:white;font-weight:800;font-size:1.2rem;" id="profile-name-modal">Usuario</div>
+        <div style="color:rgba(255,255,255,0.65);font-size:0.85rem;" id="profile-user-modal">@usuario</div>
+      </div>
+      <button class="modal-close" style="margin-left:auto;background:rgba(255,255,255,0.15);color:white;" onclick="closeModal()">✕</button>
+    </div>
+    <div style="padding:1.5rem;overflow-y:auto;max-height:65vh;">
+      <div id="profile-edit-mode" style="display:none;">
+        <div id="profile-alert" class="alert"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nombre completo</label><input class="form-input" type="text"  id="profile-edit-name" placeholder="Nombre completo"></div>
+          <div class="form-group"><label class="form-label">Celular</label>         <input class="form-input" type="text"  id="profile-edit-phone" placeholder="Celular"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Correo electrónico</label><input class="form-input" type="email" id="profile-edit-email" placeholder="Correo"></div>
+        <div style="display:flex;gap:0.75rem;margin-top:0.5rem;">
+          <button class="btn btn-primary" onclick="UIDashboard.saveProfile()">Guardar cambios</button>
+          <button class="btn btn-ghost"   onclick="UIDashboard.toggleProfileEdit(false)">Cancelar</button>
+        </div>
+      </div>
+      <div id="profile-view-mode">
+        <div class="profile-info-row"><span class="key">Identificación</span><span class="val" id="pi-id">—</span></div>
+        <div class="profile-info-row"><span class="key">Nombre completo</span><span class="val" id="pi-name">—</span></div>
+        <div class="profile-info-row"><span class="key">Celular</span>        <span class="val" id="pi-phone">—</span></div>
+        <div class="profile-info-row"><span class="key">Correo</span>         <span class="val" id="pi-email">—</span></div>
+        <div class="profile-info-row"><span class="key">Usuario</span>        <span class="val" id="pi-user">—</span></div>
+        <div class="divider"></div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="UIDashboard.toggleProfileEdit(true)">✏️ Editar perfil</button>
+          <button class="btn btn-outline btn-sm" onclick="AppController.openModal('cambiar-pass')">🔑 Cambiar contraseña</button>
+          <button class="btn btn-ghost   btn-sm" onclick="abrirEditarSaldos(AppController.currentUser.usuario)">💰 Editar mis saldos</button>
+          <button class="btn btn-ghost   btn-sm" onclick="closeModal();showScreen('admin');UIDashboard.cargarAdmin()">⚙️ Panel Admin</button>
+          <button class="btn btn-danger  btn-sm" onclick="AppController.logout()">🚪 Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMBIAR CONTRASEÑA -->
+  <div class="modal" id="modal-cambiar-pass" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">🔑</span>
+        <div><div class="modal-title">Cambiar Contraseña</div><div class="modal-sub">Proceso seguro de 4 pasos</div></div>
+      </div>
+      <button class="modal-close" onclick="AppController.openModal('profile')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="chpass-alert" class="alert"></div>
+      <div class="form-group"><label class="form-label">1. Confirma tu usuario</label>  <input class="form-input" type="text"     id="chpass-user"    placeholder="Tu nombre de usuario"></div>
+      <div class="form-group"><label class="form-label">2. Contraseña actual</label>     <input class="form-input" type="password" id="chpass-current"  placeholder="Contraseña actual"></div>
+      <div class="form-group"><label class="form-label">3. Nueva contraseña</label>      <input class="form-input" type="password" id="chpass-new"      placeholder="Nueva contraseña (mín. 4 caracteres)"></div>
+      <div class="form-group"><label class="form-label">4. Confirmar nueva contraseña</label><input class="form-input" type="password" id="chpass-new2" placeholder="Confirmar nueva contraseña"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost"   onclick="AppController.openModal('profile')">Cancelar</button>
+      <button class="btn btn-primary" onclick="UIDashboard.doChangePass()">Guardar contraseña</button>
+    </div>
+  </div>
+
+  <!-- EDITAR SALDOS DE CUENTAS -->
+  <div class="modal" id="modal-editar-saldos" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">💰</span>
+        <div>
+          <div class="modal-title" id="editar-saldos-title">Editar saldos</div>
+          <div class="modal-sub" id="editar-saldos-sub">Modifica los saldos y cupos de las cuentas</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="editar-saldos-alert" class="alert"></div>
+
+      <!-- Cuenta de Ahorros -->
+      <div class="panel" style="margin-bottom:1rem;">
+        <div class="panel-header" style="background:#ECFDF5;color:#065F46;">
+          💰 Cuenta de Ahorros
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label class="form-label">Saldo actual</label>
+            <input class="form-input" type="number" id="edit-saldo-ahorros" placeholder="$0" min="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuenta Corriente -->
+      <div class="panel" style="margin-bottom:1rem;">
+        <div class="panel-header" style="background:#EFF6FF;color:#1E40AF;">
+          🏦 Cuenta Corriente
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label class="form-label">Saldo actual</label>
+            <input class="form-input" type="number" id="edit-saldo-corriente" placeholder="$0" min="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Crédito -->
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-header" style="background:#FFF7ED;color:#92400E;">
+          💳 Tarjeta de Crédito
+        </div>
+        <div class="panel-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Cupo total asignado</label>
+              <input class="form-input" type="number" id="edit-cupo-credito" placeholder="$0" min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Deuda actual</label>
+              <input class="form-input" type="number" id="edit-deuda-credito" placeholder="$0" min="0">
+            </div>
+          </div>
+          <div class="info-box ib-orange" style="margin-top:0.25rem;margin-bottom:0;">
+            <span class="ib-icon">ℹ️</span>
+            <span>El <strong>cupo disponible</strong> se calcula automáticamente: Cupo total − Deuda.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="guardarSaldos()">💾 Guardar cambios</button>
+    </div>
+  </div>
+
+  <!-- ADMIN: AGREGAR / EDITAR USUARIO -->
+  <div class="modal modal-wide" id="modal-add-user" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">👤</span>
+        <div><div class="modal-title" id="add-user-title">Agregar usuario</div><div class="modal-sub">Se crearán automáticamente las 3 cuentas</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="add-user-alert" class="alert"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Identificación *</label>  <input class="form-input" type="text"     id="au-id"    placeholder="Cédula o pasaporte"></div>
+        <div class="form-group"><label class="form-label">Celular *</label>          <input class="form-input" type="tel"      id="au-phone" placeholder="Celular"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Nombre completo *</label>   <input class="form-input" type="text"     id="au-name"  placeholder="Nombre completo"></div>
+      <div class="form-group"><label class="form-label">Correo electrónico</label>  <input class="form-input" type="email"    id="au-email" placeholder="Correo electrónico"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Usuario *</label>          <input class="form-input" type="text"     id="au-user"  placeholder="Nombre de usuario único"></div>
+        <div class="form-group"><label class="form-label">Contraseña *</label>       <input class="form-input" type="password" id="au-pass"  placeholder="Contraseña"></div>
+      </div>
+      <div class="form-section-title" style="margin-top:0.5rem;">💰 Saldos iniciales de las 3 cuentas</div>
+      <div class="form-row-3">
+        <div class="form-group"><label class="form-label">💰 Ahorros</label>   <input class="form-input" type="number" id="au-saldo-ahorros"   placeholder="$0" min="0"></div>
+        <div class="form-group"><label class="form-label">🏦 Corriente</label> <input class="form-input" type="number" id="au-saldo-corriente" placeholder="$0" min="0"></div>
+        <div class="form-group"><label class="form-label">💳 Cupo Créd.</label><input class="form-input" type="number" id="au-cupo-credito"    placeholder="$0" min="0"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost"   onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="UIDashboard.submitAdminUser()">Guardar usuario</button>
+    </div>
+  </div>
+
+  <!-- LOCAL STORAGE VIEWER -->
+  <div class="modal modal-wide" id="modal-localstorage" style="display:none">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-icon">🗄️</span>
+        <div>
+          <div class="modal-title">LocalStorage — Datos del Sistema</div>
+          <div class="modal-sub">Visualización completa de los datos almacenados</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" style="padding:0;">
+
+      <!-- Barra de herramientas -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid var(--border);background:var(--bg2);">
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <span style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">Clave:</span>
+          <select class="form-select" id="ls-key-selector" onchange="cargarVistaLS()" style="width:auto;padding:0.4rem 0.75rem;font-size:0.82rem;">
+            <option value="mi_plata_v3">mi_plata_v3 (Usuarios)</option>
+            <option value="mi_plata_v3_session">mi_plata_v3_session (Sesión)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn btn-ghost btn-sm" onclick="cargarVistaLS()">🔄 Actualizar</button>
+          <button class="btn btn-ghost btn-sm" onclick="copiarLS()">📋 Copiar JSON</button>
+          <button class="btn btn-danger btn-sm" onclick="limpiarLS()">🗑️ Limpiar todo</button>
+        </div>
+      </div>
+
+      <!-- Stats rápidas -->
+      <div id="ls-stats" style="display:flex;gap:1rem;padding:0.85rem 1.5rem;border-bottom:1px solid var(--border);flex-wrap:wrap;"></div>
+
+      <!-- Tabs: Vista árbol / JSON raw -->
+      <div style="display:flex;gap:0;border-bottom:1px solid var(--border);">
+        <button id="ls-tab-tree" class="ls-tab ls-tab-active" onclick="switchLSTab('tree')">🌲 Vista árbol</button>
+        <button id="ls-tab-json" class="ls-tab" onclick="switchLSTab('json')">{ } JSON raw</button>
+      </div>
+
+      <!-- Vista árbol -->
+      <div id="ls-view-tree" style="padding:1.25rem 1.5rem;max-height:55vh;overflow-y:auto;">
+        <div id="ls-tree-content"></div>
+      </div>
+
+      <!-- Vista JSON -->
+      <div id="ls-view-json" style="display:none;max-height:55vh;overflow-y:auto;">
+        <pre id="ls-json-content" style="
+          padding:1.25rem 1.5rem;
+          font-size:0.78rem;
+          line-height:1.6;
+          color:#1E293B;
+          background:#F8FAFC;
+          margin:0;
+          white-space:pre-wrap;
+          word-break:break-all;
+          font-family:'Courier New',monospace;
+        "></pre>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+</div><!-- fin modal-overlay -->
+
+<!-- ===== SCRIPTS — orden obligatorio ===== -->
+<script src="js/models/enums.js"></script>
+<script src="js/models/movimiento.js"></script>
+<script src="js/models/Cuenta.js"></script>
+<script src="js/models/CuentaAhorros.js"></script>
+<script src="js/models/CuentaCorriente.js"></script>
+<script src="js/models/TarjetaCredito.js"></script>
+<script src="js/models/cliente.js"></script>
+<script src="js/interfaces/interfaces.js"></script>
+<script src="js/services/services.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/uihelpers.js"></script>
+<script src="js/ui/uiauth.js"></script>
+<script src="js/ui/UIDashboard.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+// Sincronizar botón tarjeta crédito del grid con el estado actual
+const _origActualizar = UIDashboard.actualizarBalanceHero;
+UIDashboard.actualizarBalanceHero = function(u) {
+  _origActualizar.call(this, u);
+  const btnGrid = document.getElementById('btn-credito-grid');
+  if (btnGrid) btnGrid.style.display = _currentCuenta === 'credito' ? '' : 'none';
+  const adminInit = document.getElementById('admin-sidebar-init');
+  if (adminInit && AppController.currentUser) {
+    adminInit.textContent = AppController.currentUser.nombreCompleto.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+  }
+};
+
+// ===== TARJETA CRÉDITO: alternar tab Compra / Avance =====
+function switchCreditTab(tab) {
+  document.getElementById('credit-panel-compra').style.display  = tab === 'compra' ? '' : 'none';
+  document.getElementById('credit-panel-avance').style.display  = tab === 'avance' ? '' : 'none';
+  document.getElementById('tab-compra').className = tab === 'compra' ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm';
+  document.getElementById('tab-avance').className = tab === 'avance' ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm';
+  ocultarAlerta(document.getElementById('credito-alert'));
+}
+
+// ===== AVANCE EN EFECTIVO =====
+function calcAvanceInfo() {
+  const monto = parseFloat(document.getElementById('avance-monto').value);
+  const div   = document.getElementById('avance-info-display');
+  if (!monto || monto <= 0) { div.style.display = 'none'; return; }
+  document.getElementById('avance-deuda-val').textContent = '$' + formatearCOP(monto);
+  div.style.display = '';
+}
+
+function doAvanceEfectivo() {
+  const monto      = parseFloat(document.getElementById('avance-monto').value);
+  const destCuenta = document.getElementById('avance-dest-cuenta').value;
+  const alertEl    = document.getElementById('credito-alert');
+  try {
+    if (isNaN(monto) || monto <= 0) throw new Error('Ingresa un monto válido mayor a cero.');
+    const tarjeta = AppController.currentUser.getCuenta('credito');
+    const cuenta  = AppController.currentUser.getCuenta(destCuenta);
+    if (!tarjeta) throw new Error('No se encontró la tarjeta de crédito.');
+    if (!cuenta)  throw new Error('Cuenta destino no encontrada.');
+
+    // 1. Generar deuda en la tarjeta (consume cupo)
+    tarjeta.avance(monto);
+
+    // 2. Depositar el dinero en la cuenta destino (Ahorros o Corriente)
+    //    Usamos _saldo que sí funciona en CuentaAhorros y CuentaCorriente
+    cuenta._saldo += monto;
+    cuenta.registrarMovimiento(
+      new Movimiento(
+        TipoMovimiento.TRANSFERENCIA_ENTRADA,
+        monto,
+        cuenta.saldo,
+        'Avance en efectivo desde Tarjeta Crédito — $' + formatearCOP(monto)
+      )
+    );
+
+    AuthService.persistirUsuario(AppController.currentUser);
+    UIDashboard.cargar(AppController.currentUser);
+    UIDashboard.actualizarInfoCredito();
+    mostrarAlerta(alertEl, 'success',
+      `✅ Avance de $${formatearCOP(monto)} depositado en ${labelTipo(destCuenta)}. ` +
+      `Deuda tarjeta: $${formatearCOP(tarjeta.deuda)} | Cupo restante: $${formatearCOP(tarjeta.saldo)}`
+    );
+    document.getElementById('avance-monto').value = '';
+    document.getElementById('avance-info-display').style.display = 'none';
+  } catch(e) { mostrarAlerta(alertEl, 'error', '❌ ' + e.message); }
+}
+
+// ===== TRANSFERIR: info dinámica cuando destino = crédito =====
+function onTransferDestinoChange(destTipo) {
+  const infoEl = document.getElementById('transfer-pago-deuda-info');
+  const labelEl = document.querySelector('#transfer-monto')?.previousElementSibling;
+  if (destTipo === 'credito') {
+    infoEl.style.display = '';
+    const tarjeta = AppController.currentUser.getCuenta('credito');
+    if (tarjeta) {
+      infoEl.querySelector('span:last-child').innerHTML =
+        `Pagarás la deuda de tu <strong>Tarjeta de Crédito</strong>. Deuda actual: <strong style="color:var(--error);">$${formatearCOP(tarjeta.deuda)}</strong>`;
+      // Precargar el monto de la deuda
+      const montoEl = document.getElementById('transfer-monto');
+      if (montoEl && tarjeta.deuda > 0) montoEl.value = tarjeta.deuda;
+    }
+  } else {
+    infoEl.style.display = 'none';
+    document.getElementById('transfer-monto').value = '';
+  }
+}
+
+// ===== LOCAL STORAGE VIEWER =====
+function abrirLocalStorage() {
+  closeModal();
+  showModal('localstorage');
+  cargarVistaLS();
+}
+
+function cargarVistaLS() {
+  const key  = document.getElementById('ls-key-selector').value;
+  const raw  = localStorage.getItem(key);
+  const tab  = document.getElementById('ls-tab-tree').classList.contains('ls-tab-active') ? 'tree' : 'json';
+
+  // Stats
+  const statsEl = document.getElementById('ls-stats');
+  if (!raw) {
+    statsEl.innerHTML = '<span style="font-size:0.82rem;color:var(--text-muted);">⚠️ No hay datos para esta clave.</span>';
+    document.getElementById('ls-tree-content').innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;padding:1rem 0;">Sin datos.</p>';
+    document.getElementById('ls-json-content').textContent = 'null';
+    return;
+  }
+
+  let data;
+  try { data = JSON.parse(raw); } catch(e) { data = raw; }
+
+  // Stats rápidas
+  if (key === 'mi_plata_v3' && Array.isArray(data)) {
+    const total = data.length;
+    const totalSaldos = data.reduce((sum, u) => {
+      const cuentas = u.cuentas || [];
+      return sum + cuentas.filter(c => c.tipo !== 'credito').reduce((s, c) => s + (c.saldo || 0), 0);
+    }, 0);
+    const totalDeuda = data.reduce((sum, u) => {
+      const tc = (u.cuentas || []).find(c => c.tipo === 'credito');
+      return sum + (tc ? tc.deuda || 0 : 0);
+    }, 0);
+    statsEl.innerHTML = `
+      <div class="ls-stat"><span class="ls-stat-val">${total}</span><span class="ls-stat-lbl">Usuarios</span></div>
+      <div class="ls-stat"><span class="ls-stat-val">$${formatearCOP(totalSaldos)}</span><span class="ls-stat-lbl">Saldo total en cuentas</span></div>
+      <div class="ls-stat"><span class="ls-stat-val" style="color:var(--error);">$${formatearCOP(totalDeuda)}</span><span class="ls-stat-lbl">Deuda total tarjetas</span></div>
+      <div class="ls-stat"><span class="ls-stat-val">${raw.length}</span><span class="ls-stat-lbl">Bytes almacenados</span></div>`;
+  } else {
+    statsEl.innerHTML = `<div class="ls-stat"><span class="ls-stat-val">${raw.length}</span><span class="ls-stat-lbl">Bytes almacenados</span></div>`;
+  }
+
+  // JSON raw
+  document.getElementById('ls-json-content').textContent = JSON.stringify(data, null, 2);
+
+  // Vista árbol
+  if (key === 'mi_plata_v3' && Array.isArray(data)) {
+    document.getElementById('ls-tree-content').innerHTML = data.map((u, i) => renderUsuarioArbol(u, i)).join('');
+  } else {
+    document.getElementById('ls-tree-content').innerHTML =
+      `<pre style="font-size:0.78rem;font-family:monospace;white-space:pre-wrap;">${JSON.stringify(data, null, 2)}</pre>`;
+  }
+}
+
+function renderUsuarioArbol(u, idx) {
+  const cuentas = u.cuentas || [];
+  const ahorros   = cuentas.find(c => c.tipo === 'ahorros');
+  const corriente = cuentas.find(c => c.tipo === 'corriente');
+  const credito   = cuentas.find(c => c.tipo === 'credito');
+  const bloqueado = u.bloqueado ? '<span style="background:#FEF2F2;color:#991B1B;padding:0.15rem 0.5rem;border-radius:100px;font-size:0.7rem;font-weight:700;">🔒 BLOQUEADO</span>' : '<span style="background:#ECFDF5;color:#065F46;padding:0.15rem 0.5rem;border-radius:100px;font-size:0.7rem;font-weight:700;">✅ ACTIVO</span>';
+
+  const movAhorros   = (ahorros   && ahorros.movimientos)   ? ahorros.movimientos.length   : 0;
+  const movCorriente = (corriente && corriente.movimientos) ? corriente.movimientos.length : 0;
+  const movCredito   = (credito   && credito.movimientos)   ? credito.movimientos.length   : 0;
+
+  return `
+  <div class="ls-user-card">
+    <div class="ls-user-header" onclick="toggleLSUser('ls-user-${idx}')">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div class="ls-user-avatar">${(u.nombreCompleto||'?').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase()}</div>
+        <div>
+          <div style="font-weight:700;font-size:0.9rem;">${u.nombreCompleto || '—'}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">@${u.usuario} &bull; ID: ${u.identificacion}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        ${bloqueado}
+        <span class="ls-toggle-icon" id="ls-icon-${idx}">▼</span>
+      </div>
+    </div>
+
+    <div id="ls-user-${idx}" class="ls-user-body">
+      <!-- Info personal -->
+      <div class="ls-section-title">👤 Datos personales</div>
+      <div class="ls-fields-grid">
+        <div class="ls-field"><span class="ls-field-key">ID sistema</span><span class="ls-field-val">${u.id}</span></div>
+        <div class="ls-field"><span class="ls-field-key">Celular</span><span class="ls-field-val">${u.celular||'—'}</span></div>
+        <div class="ls-field"><span class="ls-field-key">Email</span><span class="ls-field-val">${u.email||'—'}</span></div>
+        <div class="ls-field"><span class="ls-field-key">Intentos fallidos</span><span class="ls-field-val">${u.intentosFallidos||0}</span></div>
+      </div>
+
+      <!-- Cuentas -->
+      <div class="ls-section-title">💰 Cuenta de Ahorros</div>
+      <div class="ls-fields-grid">
+        <div class="ls-field"><span class="ls-field-key">Saldo</span><span class="ls-field-val ls-green">$${formatearCOP(ahorros?ahorros.saldo:0)}</span></div>
+        <div class="ls-field"><span class="ls-field-key">Movimientos</span><span class="ls-field-val">${movAhorros}</span></div>
+        <div class="ls-field ls-full"><span class="ls-field-key">N° cuenta</span><span class="ls-field-val ls-mono">${ahorros?ahorros.numeroCuenta:'—'}</span></div>
+      </div>
+
+      <div class="ls-section-title">🏦 Cuenta Corriente</div>
+      <div class="ls-fields-grid">
+        <div class="ls-field"><span class="ls-field-key">Saldo</span><span class="ls-field-val ls-blue">$${formatearCOP(corriente?corriente.saldo:0)}</span></div>
+        <div class="ls-field"><span class="ls-field-key">Movimientos</span><span class="ls-field-val">${movCorriente}</span></div>
+        <div class="ls-field ls-full"><span class="ls-field-key">N° cuenta</span><span class="ls-field-val ls-mono">${corriente?corriente.numeroCuenta:'—'}</span></div>
+      </div>
+
+      <div class="ls-section-title">💳 Tarjeta de Crédito</div>
+      <div class="ls-fields-grid">
+        <div class="ls-field"><span class="ls-field-key">Cupo total</span><span class="ls-field-val ls-orange">$${formatearCOP(credito?credito.cupo:0)}</span></div>
+        <div class="ls-field"><span class="ls-field-key">Deuda</span><span class="ls-field-val ls-red">$${formatearCOP(credito?credito.deuda:0)}</span></div>
+        <div class="ls-field"><span class="ls-field-key">Cupo disponible</span><span class="ls-field-val ls-orange">$${formatearCOP(credito?(credito.cupo-credito.deuda):0)}</span></div>
+        <div class="ls-field"><span class="ls-field-key">Movimientos</span><span class="ls-field-val">${movCredito}</span></div>
+        <div class="ls-field ls-full"><span class="ls-field-key">N° cuenta</span><span class="ls-field-val ls-mono">${credito?credito.numeroCuenta:'—'}</span></div>
+      </div>
+
+      ${renderMovimientosLS(ahorros, corriente, credito)}
+    </div>
+  </div>`;
+}
+
+function renderMovimientosLS(ahorros, corriente, credito) {
+  const todasCuentas = [
+    { cuenta: ahorros,   label: '💰 Ahorros' },
+    { cuenta: corriente, label: '🏦 Corriente' },
+    { cuenta: credito,   label: '💳 Crédito' }
+  ];
+  let html = '<div class="ls-section-title">📋 Historial de movimientos</div>';
+  todasCuentas.forEach(({ cuenta, label }) => {
+    if (!cuenta || !cuenta.movimientos || cuenta.movimientos.length === 0) return;
+    html += `<div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);margin:0.5rem 0 0.3rem;">${label}</div>`;
+    html += '<div class="ls-movs-table">';
+    html += '<div class="ls-movs-header"><span>Fecha</span><span>Tipo</span><span>Valor</span><span>Saldo posterior</span></div>';
+    [...cuenta.movimientos].reverse().slice(0, 10).forEach(m => {
+      const isIn = ['CONSIGNACION','TRANSFERENCIA_ENTRADA','PAGO_TARJETA'].includes(m.tipo);
+      const color = isIn ? 'ls-green' : 'ls-red';
+      const sign  = isIn ? '+' : '-';
+      html += `<div class="ls-movs-row">
+        <span class="ls-mono" style="font-size:0.7rem;">${m.fechaHora ? formatearFecha(m.fechaHora) : '—'}</span>
+        <span style="font-size:0.72rem;">${m.tipo}</span>
+        <span class="${color}" style="font-weight:700;font-size:0.82rem;">${sign}$${formatearCOP(m.valor)}</span>
+        <span style="font-size:0.78rem;">$${formatearCOP(m.saldoPosterior||0)}</span>
+      </div>`;
+    });
+    if (cuenta.movimientos.length > 10) {
+      html += `<div style="text-align:center;font-size:0.72rem;color:var(--text-muted);padding:0.4rem;">... y ${cuenta.movimientos.length - 10} movimientos más</div>`;
+    }
+    html += '</div>';
+  });
+  return html;
+}
+
+function toggleLSUser(id) {
+  const el   = document.getElementById(id);
+  const idx  = id.replace('ls-user-','');
+  const icon = document.getElementById('ls-icon-' + idx);
+  const open = el.style.display !== 'none';
+  el.style.display   = open ? 'none' : '';
+  icon.textContent   = open ? '▶' : '▼';
+}
+
+function switchLSTab(tab) {
+  document.getElementById('ls-view-tree').style.display = tab === 'tree' ? '' : 'none';
+  document.getElementById('ls-view-json').style.display = tab === 'json' ? '' : 'none';
+  document.getElementById('ls-tab-tree').className = tab === 'tree' ? 'ls-tab ls-tab-active' : 'ls-tab';
+  document.getElementById('ls-tab-json').className = tab === 'json' ? 'ls-tab ls-tab-active' : 'ls-tab';
+}
+
+function copiarLS() {
+  const key = document.getElementById('ls-key-selector').value;
+  const raw = localStorage.getItem(key) || 'null';
+  navigator.clipboard.writeText(raw).then(() => alert('✅ JSON copiado al portapapeles'));
+}
+
+function limpiarLS() {
+  if (!confirm('⚠️ ¿Borrar TODOS los datos del LocalStorage? Esto elimina todos los usuarios y sesiones.')) return;
+  localStorage.clear();
+  alert('✅ LocalStorage limpiado. La página se recargará.');
+  window.location.reload();
+}
+
+// ===== EDITAR SALDOS =====
+let _editandoSaldosUsuario = null;
+
+function abrirEditarSaldos(username) {
+  // Cerrar cualquier modal abierto primero
+  closeModal();
+  _editandoSaldosUsuario = username;
+
+  // Buscar usuario (puede ser el actual u otro desde admin)
+  const usuarios = StorageService.cargarUsuarios();
+  const u = usuarios.find(x => x.usuario === username);
+  if (!u) { alert('Usuario no encontrado.'); return; }
+
+  const ahorros   = u.getCuenta('ahorros');
+  const corriente = u.getCuenta('corriente');
+  const credito   = u.getCuenta('credito');
+
+  // Título del modal
+  const esMiCuenta = AppController.currentUser && AppController.currentUser.usuario === username;
+  document.getElementById('editar-saldos-title').textContent =
+    esMiCuenta ? 'Editar mis saldos' : 'Editar saldos — ' + u.nombreCompleto;
+  document.getElementById('editar-saldos-sub').textContent =
+    esMiCuenta ? 'Modifica los saldos de tus cuentas' : '@' + username;
+
+  // Precargar valores actuales
+  document.getElementById('edit-saldo-ahorros').value   = ahorros   ? ahorros.saldo            : 0;
+  document.getElementById('edit-saldo-corriente').value = corriente ? corriente.saldo           : 0;
+  document.getElementById('edit-cupo-credito').value    = credito   ? credito.cupo              : 0;
+  document.getElementById('edit-deuda-credito').value   = credito   ? credito.deuda             : 0;
+
+  ocultarAlerta(document.getElementById('editar-saldos-alert'));
+  showModal('editar-saldos');
+}
+
+function guardarSaldos() {
+  const alertEl        = document.getElementById('editar-saldos-alert');
+  const nuevoAhorros   = parseFloat(document.getElementById('edit-saldo-ahorros').value);
+  const nuevoCorriente = parseFloat(document.getElementById('edit-saldo-corriente').value);
+  const nuevoCupo      = parseFloat(document.getElementById('edit-cupo-credito').value);
+  const nuevaDeuda     = parseFloat(document.getElementById('edit-deuda-credito').value);
+
+  // Validaciones
+  if (isNaN(nuevoAhorros)   || nuevoAhorros   < 0) { mostrarAlerta(alertEl, 'error', '❌ Saldo de Ahorros inválido.');             return; }
+  if (isNaN(nuevoCorriente) || nuevoCorriente < 0) { mostrarAlerta(alertEl, 'error', '❌ Saldo de Corriente inválido.');           return; }
+  if (isNaN(nuevoCupo)      || nuevoCupo      < 0) { mostrarAlerta(alertEl, 'error', '❌ Cupo de Tarjeta inválido.');              return; }
+  if (isNaN(nuevaDeuda)     || nuevaDeuda     < 0) { mostrarAlerta(alertEl, 'error', '❌ Deuda de Tarjeta inválida.');             return; }
+  if (nuevaDeuda > nuevoCupo)                      { mostrarAlerta(alertEl, 'error', '❌ La deuda no puede superar el cupo total.'); return; }
+
+  try {
+    const usuarios = StorageService.cargarUsuarios();
+    const u = usuarios.find(x => x.usuario === _editandoSaldosUsuario);
+    if (!u) throw new Error('Usuario no encontrado.');
+
+    // Modificar Ahorros
+    const ahorros = u.getCuenta('ahorros');
+    if (ahorros) {
+      const diff = nuevoAhorros - ahorros.saldo;
+      ahorros._saldo = nuevoAhorros;
+      if (diff !== 0) {
+        ahorros.registrarMovimiento(new Movimiento(
+          diff > 0 ? TipoMovimiento.CONSIGNACION : TipoMovimiento.RETIRO,
+          Math.abs(diff), nuevoAhorros,
+          'Ajuste de saldo por administrador'
+        ));
+      }
+    }
+
+    // Modificar Corriente
+    const corriente = u.getCuenta('corriente');
+    if (corriente) {
+      const diff = nuevoCorriente - corriente.saldo;
+      corriente._saldo = nuevoCorriente;
+      if (diff !== 0) {
+        corriente.registrarMovimiento(new Movimiento(
+          diff > 0 ? TipoMovimiento.CONSIGNACION : TipoMovimiento.RETIRO,
+          Math.abs(diff), nuevoCorriente,
+          'Ajuste de saldo por administrador'
+        ));
+      }
+    }
+
+    // Modificar Tarjeta de Crédito (cupo y deuda directamente)
+    const credito = u.getCuenta('credito');
+    if (credito) {
+      const cupoAnterior  = credito.cupo;
+      const deudaAnterior = credito.deuda;
+      credito._cupo  = nuevoCupo;
+      credito._deuda = nuevaDeuda;
+      if (nuevoCupo !== cupoAnterior || nuevaDeuda !== deudaAnterior) {
+        credito.registrarMovimiento(new Movimiento(
+          TipoMovimiento.PAGO_TARJETA, 0, credito.saldo,
+          `Ajuste administrador — Cupo: $${formatearCOP(nuevoCupo)} | Deuda: $${formatearCOP(nuevaDeuda)}`
+        ));
+      }
+    }
+
+    // Guardar cambios
+    StorageService.guardarUsuarios(usuarios);
+
+    // Si es el usuario actual, actualizar la vista
+    if (AppController.currentUser && AppController.currentUser.usuario === _editandoSaldosUsuario) {
+      // Recargar el usuario desde storage para tener los datos frescos
+      const usuariosActualizados = StorageService.cargarUsuarios();
+      AppController.currentUser = usuariosActualizados.find(x => x.usuario === _editandoSaldosUsuario);
+      UIDashboard.cargar(AppController.currentUser);
+    }
+
+    // Si estamos en admin, recargar la lista
+    if (document.getElementById('screen-admin').classList.contains('active')) {
+      UIDashboard.cargarAdmin();
+    }
+
+    mostrarAlerta(alertEl, 'success', '✅ Saldos actualizados correctamente.');
+    setTimeout(() => closeModal(), 1200);
+
+  } catch(e) { mostrarAlerta(alertEl, 'error', '❌ ' + e.message); }
+}
+
+// Actualizar opciones de transferencia según cuenta origen (bloquear crédito como origen)
+const _origBuildTransfer = UIDashboard.buildTransferOptions;
+UIDashboard.buildTransferOptions = function() {
+  _origBuildTransfer.call(this);
+  // Si la cuenta actual es crédito, deshabilitar tab "entre mis cuentas" 
+  // y mostrar aviso
+  const tabPropio = document.getElementById('transfer-tab-propio');
+  if (_currentCuenta === 'credito') {
+    tabPropio.disabled = true;
+    tabPropio.title = 'La tarjeta de crédito no puede hacer transferencias. Usa Avance en efectivo.';
+    UIDashboard.setTransferMode('otro');
+  } else {
+    tabPropio.disabled = false;
+    tabPropio.title = '';
+    // Actualizar label del select para incluir "Pagar deuda tarjeta"
+    const destTipoSel = document.getElementById('transfer-dest-tipo');
+    const opts = Array.from(destTipoSel.options);
+    opts.forEach(opt => {
+      if (opt.value === 'credito') {
+        const tarjeta = AppController.currentUser.getCuenta('credito');
+        opt.textContent = `💳 Pagar deuda Tarjeta — Deuda: $${formatearCOP(tarjeta ? tarjeta.deuda : 0)}`;
+      }
+    });
+  }
+};
+</script>
+
+</body>
+</html>
